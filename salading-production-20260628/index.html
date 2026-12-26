@@ -569,34 +569,17 @@ function parseLabel(label){
   return m?{mo:parseInt(m[1]),dy:parseInt(m[2])}:null;
 }
 
-// "MM월 DD일" → 실제 Date 객체 변환 (12월은 전년도로 처리)
+// 행사 날짜는 올해 기준으로 해석한다.
 function labelToDate(mo,dy){
-  const yr=mo>=12?new Date().getFullYear()-1:new Date().getFullYear();
-  return new Date(yr,mo-1,dy);
+  return new Date(new Date().getFullYear(),mo-1,dy);
 }
 
-// 오늘 날짜가 포함된 주차 인덱스 반환 (실제 Date 비교로 연도 문제 해결)
 function getCurrentWeekIndex(){
+  const index=WKS.findIndex(isTodayInWeek);
+  if(index>=0)return index;
   const today=new Date();
-  today.setHours(0,0,0,0);
-  for(let i=0;i<WKS.length;i++){
-    const fp=parseLabel(WKS[i].d[0]);
-    const lp=parseLabel(WKS[i].d[6]);
-    if(!fp||!lp)continue;
-    const wkStart=labelToDate(fp.mo,fp.dy);
-    const wkEnd=labelToDate(lp.mo,lp.dy);
-    wkEnd.setHours(23,59,59,999);
-    if(today>=wkStart&&today<=wkEnd)return i;
-  }
-  // 오늘이 마지막 주 이후면 마지막 주, 첫 주 이전이면 0
-  if(WKS.length>0){
-    const lp=parseLabel(WKS[WKS.length-1].d[6]);
-    if(lp){
-      const lastEnd=labelToDate(lp.mo,lp.dy);
-      if(today>lastEnd)return WKS.length-1;
-    }
-  }
-  return 0;
+  const last=WKS[WKS.length-1];
+  return last&&today>last.startDate?WKS.length-1:0;
 }
 
 // 모든 날짜를 플랫 배열로 (시간 순)
@@ -661,16 +644,11 @@ function wkEnteredEndIdx(wk){
 }
 
 function isTodayInWeek(wk){
-  if(!wk)return false;
-  const fp=parseLabel(wk.d[0]);
-  const lp=parseLabel(wk.d[6]);
-  if(!fp||!lp)return false;
-  const wkStart=labelToDate(fp.mo,fp.dy);
-  const wkEnd=labelToDate(lp.mo,lp.dy);
-  wkEnd.setHours(23,59,59,999);
+  if(!wk||!wk.startDate)return false;
+  const end=new Date(wk.startDate);
+  end.setDate(end.getDate()+7);
   const today=new Date();
-  today.setHours(0,0,0,0);
-  return today>=wkStart&&today<=wkEnd;
+  return today>=wk.startDate&&today<end;
 }
 
 function wkCompare(idx){
@@ -681,7 +659,7 @@ function wkCompare(idx){
   const cur=wkValueTotal(wk,endIdx);
   const prevSame=wkValueTotal(prev,endIdx);
   const chg=prevSame>0?Math.round((cur-prevSame)/prevSame*100):0;
-  return{current,endIdx,days:endIdx+1,cur,prev:prevSame,chg,label:current?`입력 ${endIdx+1}/7일 기준`:'전주 대비'};
+  return{current,endIdx,days:endIdx+1,cur,prev:prevSame,chg,label:current?`전주 같은 ${endIdx+1}일 대비`:'전주 대비'};
 }
 
 // 채널별 평균 단가 (pc 없을 때 폴백용)
@@ -812,9 +790,7 @@ function getMo(wLabel){const m=wLabel.match(/^(\d+)월/);return m?parseInt(m[1])
 
 // 전년도 주차 여부 판별 (12월 등 연도 경계 주차 필터링용)
 function isCurrentYearWk(w){
-  const parsed=parseLabel(w.w);
-  if(!parsed)return true;
-  return labelToDate(parsed.mo,parsed.dy).getFullYear()>=new Date().getFullYear();
+  return !w.startDate||w.startDate.getFullYear()===new Date().getFullYear();
 }
 
 // 주차를 일별로 쪼개어 정확한 달(1일~말일)에 배분하는 공통 헬퍼
@@ -825,8 +801,8 @@ function distributeWkByDay(w, dayFn){
   w.d.forEach((label,i)=>{
     const p=parseLabel(label);if(!p)return;
     const mo=p.mo;if(!mo)return;
-    // 전년도 날짜 제외
-    if(labelToDate(mo,p.dy).getFullYear()<new Date().getFullYear())return;
+    // 연말 주차의 다음 해 날짜는 올해 월별 집계에서 제외한다.
+    if(w.startDate&&mo<w.startDate.getMonth()+1)return;
     // 이 날짜의 가중치: 일별 실적 비율 (없으면 균등 1/7)
     const dayW=vSum>0?(w.v[i]/vSum):(1/7);
     dayFn(mo, dayW, w);
@@ -918,10 +894,17 @@ function parseCSV(csv){
 function normalizeParsed(data){
   const today=new Date();
   today.setHours(23,59,59,999);
+  // 2026년 시트는 2025년 12월 마지막 주부터 시간 순으로 기록된다.
+  let year=2026;
+  let previousMonth=0;
   const weeks=data.w.filter(wk=>{
     const p=parseLabel(wk.d[0]);
     if(!p)return true;
-    return labelToDate(p.mo,p.dy)<=today;
+    if(!previousMonth&&p.mo===12)year--;
+    if(p.mo<previousMonth)year++;
+    previousMonth=p.mo;
+    wk.startDate=new Date(year,p.mo-1,p.dy);
+    return wk.startDate<=today;
   });
   const p={};
   weeks.forEach(wk=>{
@@ -1672,13 +1655,7 @@ function rHome(){
   const todayStr=todayMo+'월 '+todayDy+'일';
   const todayDowIdx=today.getDay();
   // 이번 주 여부 (Date 객체 비교)
-  const firstP=parseLabel(curWk.d[0]);
-  const lastP=parseLabel(curWk.d[6]);
-  const wkStartDate=firstP?labelToDate(firstP.mo,firstP.dy):null;
-  const wkEndDate=lastP?labelToDate(lastP.mo,lastP.dy):null;
-  if(wkEndDate)wkEndDate.setHours(23,59,59,999);
-  const todayDate0=new Date();todayDate0.setHours(0,0,0,0);
-  const isCurrentWeek=wkStartDate&&wkEndDate&&todayDate0>=wkStartDate&&todayDate0<=wkEndDate;
+  const isCurrentWeek=isTodayInWeek(curWk);
 
   // ── 히어로에 표시할 주: 현재 기준 주차. 미래 주차는 normalizeParsed에서 제외된다. ──
   const dispIdx=cwIdx;
