@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>샐러딩 내부 주간 전달 | 2027-01-01</title>
+  <style>
+    :root {
+      --bg: #f3f4ef;
+      --paper: #ffffff;
+      --ink: #16211a;
+      --muted: #647067;
+      --line: #d9dfd7;
+      --accent: #205d47;
+      --blue: #0e7490;
+      --amber: #a16207;
+      --red: #b42318;
+      --shadow: 0 14px 30px rgba(22, 33, 26, 0.08);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); }
+    .page { max-width: 1040px; margin: 0 auto; padding: 24px 16px 60px; }
+    .hero { background: linear-gradient(160deg, #1e3e32 0%, #284d3f 58%, #496657 100%); color: #fff; border-radius: 24px; padding: 28px; box-shadow: var(--shadow); }
+    .eyebrow { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
+    h1 { margin: 8px 0 10px; font-size: 34px; line-height: 1.15; }
+    .hero p { margin: 0; color: rgba(255,255,255,.84); line-height: 1.6; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+    .kpi-card { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.12); border-radius: 18px; padding: 16px; }
+    .kpi-card span { display: block; font-size: 12px; opacity: .75; margin-bottom: 8px; }
+    .kpi-card b { display: block; font-size: 28px; line-height: 1.05; }
+    .kpi-card small { display: block; margin-top: 8px; color: rgba(255,255,255,.84); }
+    .section { margin-top: 20px; background: var(--paper); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); overflow: hidden; }
+    .section-head { padding: 20px 22px 0; }
+    .section-head h2 { margin: 0; font-size: 22px; }
+    .section-body { padding: 18px 22px 22px; }
+    .summary-list, .bullet-list { margin: 0; padding-left: 18px; line-height: 1.8; }
+    .grid-2 { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 12px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+    .mini-card { border: 1px solid var(--line); border-radius: 18px; padding: 16px; background: #fbfcf9; }
+    .mini-card.warning { background: #fff8f4; border-color: #f1d5bf; }
+    .mini-card h4 { margin: 0 0 8px; font-size: 16px; }
+    .mini-card p { margin: 0; color: var(--muted); line-height: 1.55; }
+    .day-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+    .day-card { border: 1px solid var(--line); border-radius: 16px; padding: 14px 12px; background: #fafbf8; }
+    .day-head { font-size: 12px; color: var(--muted); }
+    .day-bar { height: 150px; display: flex; align-items: flex-end; margin: 10px 0; }
+    .day-bar span { display: block; width: 100%; border-radius: 14px 14px 8px 8px; background: linear-gradient(180deg, #4b7c67 0%, #205d47 100%); }
+    .day-value { font-size: 24px; font-weight: 800; }
+    .timeline-item { display: grid; grid-template-columns: 170px 1fr; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .timeline-item:last-child { border-bottom: none; }
+    .timeline-date { font-size: 13px; color: var(--muted); font-weight: 700; }
+    .timeline-body h4 { margin: 0 0 6px; font-size: 17px; }
+    .timeline-body p { margin: 4px 0; color: var(--muted); line-height: 1.55; }
+    .muted { color: var(--muted); }
+    a { color: var(--blue); text-decoration: none; }
+    @media (max-width: 860px) {
+      .kpi-grid, .grid-3, .grid-2, .day-grid { grid-template-columns: 1fr 1fr; }
+      .timeline-item { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .page { padding: 14px 12px 40px; }
+      .hero { padding: 22px 18px; border-radius: 18px; }
+      h1 { font-size: 28px; }
+      .kpi-grid, .grid-3, .grid-2, .day-grid { grid-template-columns: 1fr; }
+      .section-head, .section-body { padding-left: 16px; padding-right: 16px; }
+      table { font-size: 13px; }
+    }
+    .grid-2 > *, .grid-3 > *, .kpi-grid > * { min-width:0; }
+    .section-body, .archive-card { overflow-wrap:anywhere; }
+    .sku td:first-child { min-width:110px; }
+    .sku td:last-child { min-width:180px; }
+    .sku td:nth-child(2), .sku td:nth-child(3), .sku td:nth-child(4), .sku td:nth-child(5) { min-width:125px; }
+    @media(max-width:860px) { .grid-2 {grid-template-columns: minmax(0,1fr);} }
+    @media(max-width:560px) { .day-grid {grid-template-columns:repeat(2,minmax(0,1fr));} .day-bar {height:85px;} .day-bar span {max-height:100%;} }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="eyebrow">Salading Weekly Internal Report</div>
+      <h1>샐러딩 내부 주간 전달</h1>
+      <p>2026-12-28 ~ 2027-01-01 (월-금, Asia/Seoul)</p>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span>총 생산·판매 예정량</span>
+          <b>6,086</b>
+          <small>전주 대비 -3.7%</small>
+        </div>
+        <div class="kpi-card">
+          <span>최대 채널</span>
+          <b>쿠팡</b>
+          <small>3,874개 / +14.8%</small>
+        </div>
+        <div class="kpi-card">
+          <span>예정량 1위</span>
+          <b>구운야채 샐러드</b>
+          <small>729개 / 비중 12.0%</small>
+        </div>
+        <div class="kpi-card">
+          <span>신규 리뷰</span>
+          <b>107건</b>
+          <small>컬리 62 / 쿠팡 45</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Executive Summary</h2>
+      </div>
+      <div class="section-body">
+        <ul class="summary-list"><li>이번 주 생산·판매 예정량은 6,086개로 전주 6,317개 대비 3.7% 감소했습니다.</li><li>쿠팡 요청량은 3,874개로 14.8% 늘었고, 컬리 예정량은 2,212개로 24.8% 줄었습니다.</li><li>저당 포케볼 8종은 3,080개로 538개 감소했으며, 이 중 기존 5종은 2,387개입니다.</li><li>컬리 리뷰는 62건, 쿠팡 포케볼 5종은 45건이며, 기존 5종 중 소불고기가 두 채널 합계 21건으로 가장 많았습니다.</li><li>탄두리 치킨은 컬리 후기 2건에서 제공량과 재구매 의사에 대한 우려가 나와 실제 구성과 상품 사진을 대조합니다.</li></ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>이번 주 생산·판매 예정량</h2>
+      </div>
+      <div class="section-body">
+        <div class="grid-2" style="grid-template-columns:minmax(0,1fr)">
+          <div>
+            <div class="day-grid">
+            <div class="day-card">
+              <div class="day-head">12-28 (월)</div>
+              <div class="day-bar"><span style="height:133px"></span></div>
+              <div class="day-value">1,231</div>
+            </div>
+
+            <div class="day-card">
+              <div class="day-head">12-29 (화)</div>
+              <div class="day-bar"><span style="height:127px"></span></div>
+              <div class="day-value">1,170</div>
+            </div>
+
+            <div class="day-card">
+              <div class="day-head">12-30 (수)</div>
+              <div class="day-bar"><span style="height:124px"></span></div>
+              <div class="day-value">1,141</div>
+            </div>
+
+            <div class="day-card">
+              <div class="day-head">12-31 (목)</div>
+              <div class="day-bar"><span style="height:136px"></span></div>
+              <div class="day-value">1,256</div>
+            </div>
+
+            <div class="day-card">
+              <div class="day-head">01-01 (금)</div>
+              <div class="day-bar"><span style="height:140px"></span></div>
+              <div class="day-value">1,288</div>
+            </div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>채널</th>
+                  <th>이번 주</th>
+                  <th>비중</th>
+                  <th>전주</th>
+                  <th>증감</th>
+                  <th>증감률</th>
+                </tr>
+              </thead>
+              <tbody>
+            <tr>
+              <td>컬리</td>
+              <td>2,212</td>
+              <td>36.3%</td>
+              <td>2,941</td>
+              <td>-729</td>
+              <td>-24.8%</td>
+            </tr>
+
+            <tr>
+              <td>쿠팡</td>
+              <td>3,874</td>
+              <td>63.7%</td>
+              <td>3,376</td>
+              <td>+498</td>
+              <td>+14.8%</td>
+            </tr>
+            </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>품목별 예정량 순위와 감소 폭</h2>
+      </div>
+      <div class="section-body">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>품목</th>
+                <th>이번 주</th>
+                <th>비중</th>
+                <th>증감</th>
+                <th>증감률</th>
+                <th>채널 구성</th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr>
+              <td>구운야채 샐러드</td>
+              <td>729</td>
+              <td>12.0%</td>
+              <td>+67</td>
+              <td>+10.1%</td>
+              <td>컬리 89 / 쿠팡 640</td>
+            </tr>
+
+            <tr>
+              <td>저당 포케볼 소불고기</td>
+              <td>676</td>
+              <td>11.1%</td>
+              <td>+21</td>
+              <td>+3.2%</td>
+              <td>컬리 100 / 쿠팡 576</td>
+            </tr>
+
+            <tr>
+              <td>리코타 치즈 샐러드</td>
+              <td>578</td>
+              <td>9.5%</td>
+              <td>+89</td>
+              <td>+18.2%</td>
+              <td>컬리 202 / 쿠팡 376</td>
+            </tr>
+
+            <tr>
+              <td>저당 포케볼 연어 스테이크</td>
+              <td>560</td>
+              <td>9.2%</td>
+              <td>+3</td>
+              <td>+0.5%</td>
+              <td>컬리 152 / 쿠팡 408</td>
+            </tr>
+
+            <tr>
+              <td>저당 포케볼 치킨</td>
+              <td>405</td>
+              <td>6.7%</td>
+              <td>-64</td>
+              <td>-13.6%</td>
+              <td>컬리 141 / 쿠팡 264</td>
+            </tr>
+
+            <tr>
+              <td>저당 포케볼 문어</td>
+              <td>397</td>
+              <td>6.5%</td>
+              <td>-77</td>
+              <td>-16.2%</td>
+              <td>컬리 145 / 쿠팡 252</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid-3" style="margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(185px,1fr))">
+            <div class="mini-card warning">
+              <h4>저당 포케볼 타코</h4>
+              <p>197개, 전주 대비 -144개</p>
+            </div>
+
+            <div class="mini-card warning">
+              <h4>저당 포케볼 구운야채</h4>
+              <p>307개, 전주 대비 -115개</p>
+            </div>
+
+            <div class="mini-card warning">
+              <h4>저당 포케볼 시저</h4>
+              <p>189개, 전주 대비 -112개</p>
+            </div>
+
+            <div class="mini-card warning">
+              <h4>저당 포케볼 문어</h4>
+              <p>397개, 전주 대비 -77개</p>
+            </div>
+            </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>리뷰 VOC 요약</h2>
+      </div>
+      <div class="section-body">
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>컬리 · 62건</h4>
+            <p>긍정 50건 · 중립 5건 · 부정·혼합 7건</p>
+            <p>포케볼 35건, 기존 샐러드 27건입니다. 리코타는 치즈와 바게트, 야키토리는 닭고기 양과 별도 소스가 호평을 받았습니다.</p>
+            <ul class="bullet-list">
+              <li><b>리코타</b> “리코타 치즈랑 바게트가 너무 맛있어서 자주 주문해요”</li>
+              <li><b>탄두리 치킨</b> “샐러드는 다 사진보다 부족해요”</li>
+              <li><b>콥</b> “채소 양이 조금만 더 늘었으면 좋겠습니다”</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h4>쿠팡 · 저당 포케볼 5종 45건</h4>
+            <p>5점 32건 · 4점 7건 · 3점 5건 · 2점 1건</p>
+            <p>4~5점은 86.7%입니다. 소불고기는 20건 중 17건이 4점 이상이며, 연어는 15건 중 3건이 3점 이하입니다.</p>
+            <p>이번 주 45건은 별점만 남긴 후기입니다. 연어의 2점 후기 1건과 컬리의 신맛 의견을 함께 추적합니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>저당 포케볼 출시 반응</h2>
+      </div>
+      <div class="section-body">
+        <div class="grid-3">
+          <div class="mini-card"><h4>기존 5종 예정량</h4><p><b>2,387개</b> · 전주 대비 −6.5%<br>8종 합계 3,080개</p></div>
+          <div class="mini-card"><h4>신규 리뷰 66건</h4><p>컬리 21건 · 쿠팡 45건<br>소불고기 21건 · 연어 20건</p></div>
+          <div class="mini-card warning"><h4>반복 불만</h4><p>컬리에서 같은 불만이 반복된 품목은 없었습니다. 연어는 2점 1건과 신맛 의견 1건을 우선 확인합니다.</p></div>
+        </div>
+        <div class="table-wrap sku" style="margin-top:16px">
+          <table><thead><tr><th>기존 5종</th><th>예정량</th><th>신규 리뷰</th><th>누적 · 평점</th><th>기간 반응</th><th>컬리 강점·개선점</th></tr></thead>
+          <tbody><tr><td><b>소불고기</b><br><a href="https://www.kurly.com/goods/1002296744">컬리</a> / <a href="https://www.coupang.com/vp/products/9615017686?itemId=28708703183&amp;vendorItemId=95649565544">쿠팡</a></td>
+    <td>676개<br>컬리 100 / 쿠팡 576</td>
+    <td>컬리 1 / 쿠팡 20<br>일평균 4.2건</td>
+    <td>컬리 182건<br>쿠팡 390건 · 4.5점</td>
+    <td>긍정 85.7%<br>부정 0.0%</td><td>탄탄한 구성. 소스 없이도 새콤하다는 의견 1건</td></tr><tr><td><b>치킨</b><br><a href="https://www.kurly.com/goods/1002296744">컬리</a> / <a href="https://www.coupang.com/vp/products/9615016958?itemId=28708700287&amp;vendorItemId=95649562706">쿠팡</a></td>
+    <td>405개<br>컬리 141 / 쿠팡 264</td>
+    <td>컬리 7 / 쿠팡 5<br>일평균 2.4건</td>
+    <td>컬리 264건<br>쿠팡 117건 · 4.5점</td>
+    <td>긍정 83.3%<br>부정 8.3%</td><td>닭고기와 채소가 넉넉함. 기름진 맛 1건</td></tr><tr><td><b>새우</b><br><a href="https://www.kurly.com/goods/1002296744">컬리</a> / <a href="https://www.coupang.com/vp/products/9638414021?itemId=28797019111&amp;vendorItemId=95732518930">쿠팡</a></td>
+    <td>349개<br>컬리 97 / 쿠팡 252</td>
+    <td>컬리 3 / 쿠팡 2<br>일평균 1.0건</td>
+    <td>컬리 200건<br>쿠팡 121건 · 4.5점</td>
+    <td>긍정 100.0%<br>부정 0.0%</td><td>데운 곡물과 탱글한 새우. 용기가 작아 보인다는 의견 1건</td></tr><tr><td><b>문어</b><br><a href="https://www.kurly.com/goods/1002296744">컬리</a> / <a href="https://www.coupang.com/vp/products/9615017187?itemId=28708701344&amp;vendorItemId=95649563593">쿠팡</a></td>
+    <td>397개<br>컬리 145 / 쿠팡 252</td>
+    <td>컬리 5 / 쿠팡 3<br>일평균 1.6건</td>
+    <td>컬리 304건<br>쿠팡 94건 · 4.5점</td>
+    <td>긍정 87.5%<br>부정 12.5%</td><td>아삭한 채소와 깔끔한 포장. 질긴 식감 1건</td></tr><tr><td><b>연어 스테이크</b><br><a href="https://www.kurly.com/goods/1002296744">컬리</a> / <a href="https://www.coupang.com/vp/products/9615017431?itemId=28708702147&amp;vendorItemId=95649564626">쿠팡</a></td>
+    <td>560개<br>컬리 152 / 쿠팡 408</td>
+    <td>컬리 5 / 쿠팡 15<br>일평균 4.0건</td>
+    <td>컬리 265건<br>쿠팡 246건 · 4.5점</td>
+    <td>긍정 80.0%<br>부정 10.0%</td><td>구운 연어와 적당한 양. 밥·소스의 신맛 1건</td></tr></tbody></table>
+        </div>
+        <p class="muted">누적 리뷰는 1월 2일 기준입니다. 컬리는 8종 묶음으로 판매하며 품목별 평점은 공개되지 않습니다. 긍정·부정률은 컬리 후기 내용과 쿠팡 별점(4~5점 긍정, 1~2점 부정)을 합산한 비율입니다.</p>
+        <div class="grid-2">
+          <div class="mini-card"><h4>채널별 반응</h4>
+          <p>컬리는 치킨 7건, 쿠팡은 소불고기 20건으로 각각 가장 많았습니다. 기존 5종 신규 후기는 전주 51건에서 66건으로 늘었습니다. 컬리는 23→21건, 쿠팡은 28→45건입니다.</p>
+          <p>컬리의 [샐러딩] 저당 포케볼 샐러드 8종 (택1)은 재입고 알림이 표시됐습니다. 시저·구운야채·타코의 예정량은 합계 693개로 전주보다 371개 줄었습니다.</p></div>
+          <div class="mini-card"><h4>섭취 방식과 재구매</h4>
+          <p>치킨은 “차갑게 따뜻하게 먹어도 맛있어요”, 새우는 “전자렌지 1분 돌려먹었는데 곡물도 부드럽고 새우도 탱글합니다”라는 반응이 있었습니다.</p>
+          <p>시저는 포만감과 재구매, 멕시칸 타코는 가격과 용기, 문어는 포장이 호평을 받았습니다.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>기존 메뉴 영향</h2>
+      </div>
+      <div class="section-body">
+        <div class="table-wrap">
+          <table><thead><tr><th>예정량 · 컬리 리뷰</th><th>출시 전 7/6~10</th><th>오픈 주 7/13~17</th><th>전주 12/21~25</th><th>이번 주 12/28~1/1</th></tr></thead>
+          <tbody><tr><td>치킨바베큐 샐러드</td><td>276개 · 0건</td><td>205개 · 1건</td><td>127개 · 1건</td><td>137개 · 1건</td></tr><tr><td>구운야채 샐러드</td><td>838개 · 4건</td><td>779개 · 4건</td><td>662개 · 2건</td><td>729개 · 5건</td></tr><tr><td>야키토리 샐러드</td><td>218개 · 4건</td><td>209개 · 9건</td><td>149개 · 0건</td><td>147개 · 3건</td></tr><tr><td>타코 샐러드</td><td>182개 · 1건</td><td>195개 · 3건</td><td>195개 · 1건</td><td>244개 · 2건</td></tr><tr><td>탄두리 치킨 샐러드</td><td>214개 · 8건</td><td>215개 · 3건</td><td>156개 · 1건</td><td>161개 · 2건</td></tr><tr><td>콥 샐러드</td><td>219개 · 4건</td><td>216개 · 3건</td><td>152개 · 1건</td><td>166개 · 3건</td></tr></tbody></table>
+        </div>
+        <div class="mini-card" style="margin-top:16px">
+          <h4>대체 수요 가능성</h4>
+          <p>탄두리 치킨은 출시 전보다 53개 적지만 전주보다 5개 늘었습니다. 타코는 출시 전보다 62개, 전주보다 49개 늘어 대체 수요가 뚜렷하지 않습니다. 탄두리는 구성 개선 후 판매 실적과 재구매 의견을 비교합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>운영 이벤트 반영</h2>
+      </div>
+      <div class="section-body">
+            <div class="timeline-item">
+              <div class="timeline-date">2026-07-13 ~ 지속 관찰</div>
+              <div class="timeline-body">
+                <h4>저당 포케볼 5종 오픈</h4>
+
+                <p>컬리, 쿠팡</p>
+                <p>오픈 후 탄두리·타코의 주문량과 고객 반응을 비교합니다.</p>
+              </div>
+            </div>
+            </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>다음 주 체크포인트</h2>
+      </div>
+      <div class="section-body">
+        <ul class="bullet-list"><li>탄두리 치킨은 사진 속 구성과 실제 토핑·채소 중량을 대조하고, 콥은 채소량을 점검합니다.</li><li>저당 포케볼은 연어의 밥과 소스에서 신맛이 나는지 확인하고 문어의 식감과 치킨의 기름기를 점검합니다.</li><li>컬리 재입고 일정과 포케볼 타코·시저·구운야채의 주문 회복을 확인합니다. 쿠팡은 소불고기와 연어 중심으로 다음 주 발주량을 추적합니다.</li><li>저당 포케볼 5종 오픈 후 최소 2주간 판매 실적과 리뷰를 함께 비교해 탄두리·타코·유사 SKU의 축소 여부를 확정합니다.</li></ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
